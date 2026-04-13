@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Presente</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  color: white;
+  overflow-x: hidden; /* liberado scroll vertical */
+}
+
+.tela {
+  position: absolute;
+  width: 100%;
+  height: 100vh;
+  transition: opacity 0.5s;
+}
+
+.oculta {
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* TELA 1 */
+#tela1 {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(circle, #222 0%, #000 100%);
+  text-align: center;
+}
+
+.container {
+  animation: subir 1s ease;
+}
+
+.highlight {
+  color: #48a8e7;
+}
+
+button {
+  background: linear-gradient(135deg, #4794dd, #2b7ace);
+  border: none;
+  padding: 15px 40px;
+  border-radius: 30px;
+  color: white;
+  font-size: 16px;
+}
+
+@keyframes subir {
+  from { opacity: 0; transform: translateY(40px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* TELA 2 */
+#tela2 {
+  background: linear-gradient(to bottom, #2a569c, #001a40);
+  overflow-y: auto;
+}
+
+.player {
+  min-height: 100vh;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+}
+
+.topo {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.topo span {
+  font-size: 24px;
+  cursor: pointer;
+}
+
+.capa {
+  background: #eee;
+  border-radius: 20px;
+  margin: 30px auto;
+  width: 80%;
+  max-width: 300px;
+  padding: 10px;
+}
+
+.capa img {
+  width: 100%;
+  border-radius: 15px;
+}
+
+.titulo {
+  font-size: 22px;
+  font-weight: bold;
+}
+
+.artista {
+  color: #ccc;
+}
+
+.barra-container {
+  margin-top: 20px;
+}
+
+.barra {
+  width: 100%;
+}
+
+.tempo {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+  color: #ccc;
+}
+
+.controles {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 15px;
+  font-size: 22px;
+}
+
+.play {
+  width: 70px;
+  height: 70px;
+  background: white;
+  color: #001a40;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 28px;
+  cursor: pointer;
+}
+
+/* SOBRE */
+.sobre {
+  background: #5b8ae0;
+  border-radius: 25px 25px 0 0;
+  overflow: hidden;
+}
+
+.topo-img {
+  height: 650px;
+  background: url('SUA-IMAGEM-TOPO.jpg') center/cover;
+}
+
+.info-casal {
+  background: #3a3232;
+  padding: 25px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 15px;
+  margin-top: 20px;
+}
+
+.box {
+  background: #2c2626;
+  padding: 20px;
+  border-radius: 20px;
+  text-align: center;
+}
+
+/* MENSAGEM FINAL (IGUAL À IMAGEM) */
+.mensagem-final {
+  margin: 60px 20px;
+  padding: 50px 30px;
+  border-radius: 35px;
+
+  background: #98c1ff;
+
+  min-height: 100px;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  gap: 10px
+}
+
+.mensagem-final h3 {
+  font-size: 16px;
+  color: rgba(255,255,255,0.8);
+  margin: 0;
+}
+
+.mensagem-final h1 {
+  font-size: 34px;
+  line-height: 1.2;
+  color: black;
+  margin: 0;
+  font-weight: bold;
+  letter-spacing: -0.5px;
+}
+
+/* flip */
+.flip {
+  display: inline-block;
+  animation: flipAnim 0.6s;
+}
+
+@keyframes flipAnim {
+  0% { transform: rotateX(0deg); }
+  50% { transform: rotateX(90deg); }
+  100% { transform: rotateX(0deg); }
+}
+</style>
+</head>
+
+<body>
+
+<!-- TELA 1 -->
+<div id="tela1" class="tela">
+  <div class="container">
+    <h1>Preparei um <span class="highlight">presente</span> especial pra você!</h1>
+    <p>Algo único e feito com muito carinho<br>para alguém mais único ainda.</p>
+    <button onclick="ir()">Ver Presente</button>
+  </div>
+</div>
+
+<!-- TELA 2 -->
+<div id="tela2" class="tela oculta">
+
+  <div class="player">
+
+    <div class="topo">
+      <span onclick="voltar()">⌄</span>
+      <div>Respirando amor por você!𝜗ৎ</div>
+      <span>⋯</span>
+    </div>
+
+    <div class="capa">
+      <img src="SUA-CAPA.jpg">
+    </div>
+
+    <div class="titulo">Puritana</div>
+    <div class="artista">MC Paiva</div>
+
+    <div class="barra-container">
+      <input type="range" value="0" id="barra" class="barra">
+      <div class="tempo">
+        <span id="tempoAtual">0:00</span>
+        <span id="tempoTotal">0:00</span>
+      </div>
+    </div>
+
+    <div class="controles">
+      <span id="shuffle" onclick="toggleShuffle()">🔀</span>
+      ⏮️
+      <div class="play" onclick="togglePlay()" id="botaoPlay">▶</div>
+      ⏭️
+      <span id="repeat" onclick="toggleRepeat()">🔁</span>
+    </div>
+
+  </div>
+
+  <!-- SOBRE -->
+  <div class="sobre">
+    <div class="topo-img"></div>
+
+    <div class="info-casal">
+      <h1>Lara e Felipe</h1>
+      <p>Juntos desde 2025</p>
+
+      <div class="grid">
+        <div class="box"><h2 id="anos">0</h2><p>Anos</p></div>
+        <div class="box"><h2 id="meses">0</h2><p>Meses</p></div>
+        <div class="box"><h2 id="dias">0</h2><p>Dias</p></div>
+
+        <div class="box"><h2 id="horas">0</h2><p>Horas</p></div>
+        <div class="box"><h2 id="minutos">0</h2><p>Minutos</p></div>
+
+        <div class="box">
+          <h2 id="segundos" class="flip">0</h2>
+          <p>Segundos</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MENSAGEM FINAL -->
+  <div class="mensagem-final">
+    <h3>⊹₊˚‧︵‿₊୨ᰔ୧₊‿︵‧˚₊⊹</h3>
+    <h1>Você é meu lugar favorito nesse mundo. A pessoa que transforma dias comuns em algo incrível,
+que me faz sorrir sem esforço e acreditar que o amor pode ser simples e verdadeiro. Com você, eu aprendo,
+cresço e desejo ser minha melhor versão a cada dia. Ter você comigo é como um lembrete constante de que
+a vida vale a pena ser vivida. E se eu pudesse escolher mil vezes... em todas seria você𓏲ּ𝄢</del>    
+    </h1>
+  </div>
+
+</div>
+
+<audio id="audio" src="SUA-MUSICA.mp3"></audio>
+
+<script>
+function ir() {
+  tela1.classList.add("oculta");
+  tela2.classList.remove("oculta");
+}
+
+function voltar() {
+  tela2.classList.add("oculta");
+  tela1.classList.remove("oculta");
+}
+
+const audio = document.getElementById("audio");
+const botao = document.getElementById("botaoPlay");
+const barra = document.getElementById("barra");
+
+let shuffle = false;
+let repeat = false;
+
+function togglePlay() {
+  if (audio.paused) {
+    audio.play();
+    botao.innerHTML = "❚❚";
+  } else {
+    audio.pause();
+    botao.innerHTML = "▶";
+  }
+}
+
+audio.addEventListener("timeupdate", () => {
+  barra.value = (audio.currentTime / audio.duration) * 100;
+
+  let min = Math.floor(audio.currentTime / 60);
+  let sec = Math.floor(audio.currentTime % 60);
+  if (sec < 10) sec = "0" + sec;
+
+  tempoAtual.innerText = min + ":" + sec;
+});
+
+audio.addEventListener("loadedmetadata", () => {
+  let min = Math.floor(audio.duration / 60);
+  let sec = Math.floor(audio.duration % 60);
+  if (sec < 10) sec = "0" + sec;
+
+  tempoTotal.innerText = min + ":" + sec;
+});
+
+barra.addEventListener("input", () => {
+  audio.currentTime = (barra.value / 100) * audio.duration;
+});
+
+function toggleShuffle() {
+  shuffle = !shuffle;
+  document.getElementById("shuffle").classList.toggle("ativo");
+}
+
+function toggleRepeat() {
+  repeat = !repeat;
+  audio.loop = repeat;
+  document.getElementById("repeat").classList.toggle("ativo");
+}
+
+const inicio = new Date("2025-07-29");
+
+function animar(id, valor) {
+  const el = document.getElementById(id);
+
+  if (el.innerText != valor) {
+    el.classList.remove("flip");
+    void el.offsetWidth;
+    el.classList.add("flip");
+    el.innerText = valor;
+  }
+}
+
+function atualizarTempo() {
+  const agora = new Date();
+  let diff = agora - inicio;
+
+  let segundos = Math.floor(diff / 1000) % 60;
+  let minutos = Math.floor(diff / 60000) % 60;
+  let horas = Math.floor(diff / 3600000) % 24;
+  let dias = Math.floor(diff / 86400000) % 30;
+  let meses = Math.floor(diff / (86400000 * 30)) % 12;
+  let anos = Math.floor(diff / (86400000 * 365));
+
+  animar("segundos", segundos);
+  animar("minutos", minutos);
+  animar("horas", horas);
+  animar("dias", dias);
+  animar("meses", meses);
+  animar("anos", anos);
+}
+
+setInterval(atualizarTempo, 1000);
+atualizarTempo();
+</script>
+
+</body>
+</html>
